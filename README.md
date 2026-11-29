@@ -212,6 +212,19 @@ git checkout -b feature/extensao-farmacia
 - **Partes em que foi utilizada:** planejamento da estrutura do projeto, estrutura do `README.md`.
 
 
-## Extensão  em andamento...
+## Extensão do Projeto (Parte 2)
 
-Equipe de cantina: Gabriel Minatto, Lorenzo, Anderson, Isabela
+### Base da Venda com Receita (`Builder` — Parte 1)
+
+- **Classe `Receita` (`br.com.farmacia.model.Receita`):** modela a receita médica (`nomeMedico`, `crm` e `data` em `LocalDate`), validando campos obrigatórios, presença de números no CRM e impedindo datas futuras.
+- **Campo `exigeReceita` em `Produto`:** indica se o produto requer receita médica (`isExigeReceita()`), preservando o construtor anterior (`false` por padrão) e exibindo `[Exige receita]` na descrição do produto.
+- **Cadastro inicial (`Main`):** inclusão de `Amoxicilina 500mg` (`exigeReceita = true`) nos produtos iniciais.
+
+### Contribuições da Equipe Extensora
+
+| Integrante                 | Usuário GitHub        | Contribuição Principal |
+|:---------------------------|:----------------------|:-----------------------|
+| **Gabriel Minatto Guedin** | `@minattinho`         | *(em andamento)* |
+| **Anderson Santos**        | `@andsantosx`         | Criação da classe `Receita` com validações (`model`), adição do campo `exigeReceita` em `Produto` e cadastro inicial da `Amoxicilina 500mg` (`Main`). |
+| **Lorenzo Severo Gotuzzo** | `@Lorenbou`           | *(em andamento)* |
+| **Isabela Madeira José**   | `@isabelamadeirajose` | *(em andamento)* |
