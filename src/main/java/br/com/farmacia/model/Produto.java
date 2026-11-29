@@ -7,8 +7,13 @@ public class Produto {
     private final int id;
     private final String nome;
     private final double preco;
+    private final boolean exigeReceita;
 
     public Produto(int id, String nome, double preco) {
+        this(id, nome, preco, false);
+    }
+
+    public Produto(int id, String nome, double preco, boolean exigeReceita) {
         if (id <= 0) {
             throw new IllegalArgumentException("O ID do produto deve ser maior que zero.");
         }
@@ -22,6 +27,7 @@ public class Produto {
         this.id = id;
         this.nome = nome.trim();
         this.preco = preco;
+        this.exigeReceita = exigeReceita;
     }
 
     public int getId() {
@@ -36,9 +42,17 @@ public class Produto {
         return preco;
     }
 
+    public boolean isExigeReceita() {
+        return exigeReceita;
+    }
+
     @Override
     public String toString() {
-        return String.format("#%d - %s (R$ %.2f)", id, nome, preco);
+        String texto = String.format("#%d - %s (R$ %.2f)", id, nome, preco);
+        if (exigeReceita) {
+            return texto + " [Exige receita]";
+        }
+        return texto;
     }
 
     @Override
