@@ -50,6 +50,7 @@ public class Main {
         produtos.add(new Produto(proximoIdProduto++, "Paracetamol 750mg", 12.00));
         produtos.add(new Produto(proximoIdProduto++, "Vitamina C 1g", 24.90));
         produtos.add(new Produto(proximoIdProduto++, "Protetor Solar FPS 50", 65.00));
+        produtos.add(new Produto(proximoIdProduto++, "Amoxicilina 500mg", 32.90, true));
 
         clientes.add(new Cliente(proximoIdCliente++, "Ana Paula Souza", "111.222.333-44"));
         clientes.add(new Cliente(proximoIdCliente++, "Carlos Eduardo Lima", "555.666.777-88"));
