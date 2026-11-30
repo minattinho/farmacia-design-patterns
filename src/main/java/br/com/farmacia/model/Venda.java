@@ -11,12 +11,14 @@ public class Venda {
     private final List<ItemVenda> itens;
     private final EstrategiaCalculo estrategiaCalculo;
     private final String observacao;
+    private final Receita receita;
 
     public Venda(
         Cliente cliente,
         List<ItemVenda> itens,
         EstrategiaCalculo estrategiaCalculo,
-        String observacao
+        String observacao,
+        Receita receita
     ) {
         if (cliente == null) {
             throw new IllegalArgumentException(
@@ -42,6 +44,7 @@ public class Venda {
         this.observacao = observacao == null
             ? ""
             : observacao.trim();
+        this.receita = receita;
     }
 
     public Cliente getCliente() {
@@ -58,6 +61,10 @@ public class Venda {
 
     public String getObservacao() {
         return observacao;
+    }
+
+    public Receita getReceita() {
+        return receita;
     }
 
     public double calcularSubtotal() {
@@ -111,6 +118,12 @@ public class Venda {
             resumo.append(quebraDeLinha)
                 .append("Observação: ")
                 .append(observacao);
+        }
+
+        if (receita != null) {
+            resumo.append(quebraDeLinha)
+                .append("Receita: ")
+                .append(receita);
         }
 
         return resumo.toString();
