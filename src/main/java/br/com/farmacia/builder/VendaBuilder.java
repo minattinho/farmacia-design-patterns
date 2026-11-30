@@ -67,6 +67,15 @@ public class VendaBuilder {
             );
         }
 
+        for (ItemVenda item : itens) {
+            Produto produto = item.getProduto();
+            if (produto.isExigeReceita() && receita == null) {
+                throw new IllegalStateException(
+                    "Produto " + produto.getNome() + " exige receita médica."
+                );
+            }
+        }
+
         return new Venda(
             cliente,
             itens,
