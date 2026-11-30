@@ -226,5 +226,5 @@ git checkout -b feature/extensao-farmacia
 |:---------------------------|:----------------------|:-----------------------|
 | **Gabriel Minatto Guedin** | `@minattinho`         | *(em andamento)* |
 | **Anderson Santos**        | `@andsantosx`         | Criação da classe `Receita` com validações (`model`), adição do campo `exigeReceita` em `Produto` e cadastro inicial da `Amoxicilina 500mg` (`Main`). |
-| **Lorenzo Severo Gotuzzo** | `@Lorenbou`           | *(em andamento)* |
+| **Lorenzo Severo Gotuzzo** | `@Lorenbou`           | Armazenamento e exibição da receita em `Venda`, inclusão de `comReceita` no `VendaBuilder` e validação no `build()` quando um produto exige receita médica. |
 | **Isabela Madeira José**   | `@isabelamadeirajose` | *(em andamento)* |
