@@ -3,6 +3,7 @@ package br.com.farmacia.builder;
 import br.com.farmacia.model.Cliente;
 import br.com.farmacia.model.ItemVenda;
 import br.com.farmacia.model.Produto;
+import br.com.farmacia.model.Receita;
 import br.com.farmacia.model.Venda;
 import br.com.farmacia.strategy.EstrategiaCalculo;
 
@@ -15,6 +16,7 @@ public class VendaBuilder {
     private final List<ItemVenda> itens = new ArrayList<>();
     private EstrategiaCalculo estrategiaCalculo;
     private String observacao;
+    private Receita receita;
 
     public VendaBuilder comCliente(Cliente cliente) {
         this.cliente = cliente;
@@ -41,6 +43,11 @@ public class VendaBuilder {
         return this;
     }
 
+    public VendaBuilder comReceita(Receita receita) {
+        this.receita = receita;
+        return this;
+    }
+
     public Venda build() {
         if (cliente == null) {
             throw new IllegalStateException(
@@ -64,7 +71,8 @@ public class VendaBuilder {
             cliente,
             itens,
             estrategiaCalculo,
-            observacao
+            observacao,
+            receita
         );
     }
 }
