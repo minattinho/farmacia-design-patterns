@@ -7,7 +7,7 @@ Aplicação Java de console para um sistema simples de farmácia, desenvolvida p
 O sistema permite gerenciar um fluxo simples de vendas de farmácia pelo terminal, mantendo os dados em memória durante a execução:
 
 - **Produto**: representa os itens disponíveis (`id`, `nome`, `preco`).
-- **Cliente**: representa os compradores (`id`, `nome`, `cpf`).
+- **Cliente**: representa os compradores (`id`, `nome`, `cpf`, `idade`).
 - **Venda**: relaciona um `Cliente` aos itens comprados (`ItemVenda` com `Produto` e quantidade), usa o padrão **Builder** na montagem e o padrão **Strategy** no cálculo do valor final.
 
 ## Tecnologias e Pré-requisitos
@@ -26,11 +26,13 @@ src/main/java/br/com/farmacia/
 │   ├── Produto.java
 │   ├── Cliente.java
 │   ├── ItemVenda.java
+│   ├── Receita.java
 │   └── Venda.java
 ├── strategy/
 │   ├── EstrategiaCalculo.java
 │   ├── CalculoPadrao.java
-│   └── CalculoComTaxaEntrega.java
+│   ├── CalculoComTaxaEntrega.java
+│   └── CalculoDescontoIdoso.java
 └── builder/
     └── VendaBuilder.java
 ```
@@ -121,6 +123,7 @@ Observação: Entregar na portaria
     - `EstrategiaCalculo`: interface que define `calcularTotal(double subtotal)` e `getDescricao()`.
     - `CalculoPadrao`: venda no balcão, retorna o subtotal sem acréscimo.
     - `CalculoComTaxaEntrega`: soma uma taxa fixa de entrega ao subtotal. A taxa pode ser informada no construtor (não pode ser negativa) ou usar o valor padrão de R$ 10,00.
+    - `CalculoDescontoIdoso`: aplica 10% de desconto sobre o subtotal para clientes com 60 anos ou mais (adicionada na extensão, Parte 2).
     - `Venda`: recebe uma `EstrategiaCalculo` e delega o cálculo do total para ela.
 - **Como adicionar uma nova regra:** criar uma classe que implemente `EstrategiaCalculo` e passá-la para o `VendaBuilder` com `comEstrategia(...)`. Nenhuma outra classe precisa ser alterada.
 
@@ -220,11 +223,30 @@ git checkout -b feature/extensao-farmacia
 - **Campo `exigeReceita` em `Produto`:** indica se o produto requer receita médica (`isExigeReceita()`), preservando o construtor anterior (`false` por padrão) e exibindo `[Exige receita]` na descrição do produto.
 - **Cadastro inicial (`Main`):** inclusão de `Amoxicilina 500mg` (`exigeReceita = true`) nos produtos iniciais.
 
+### Desconto para Idosos (`Strategy`)
+
+- **Problema:** a farmácia passou a oferecer 10% de desconto para clientes idosos (60 anos ou mais, conforme o Estatuto da Pessoa Idosa). Sem o Strategy, essa regra viraria mais um `if` dentro de `Venda`.
+- **Campo `idade` em `Cliente`:** a idade passa a ser obrigatória (não pode ser negativa) e o método `isIdoso()` indica se o cliente tem direito ao desconto. O limite fica na constante `Cliente.IDADE_MINIMA_IDOSO`. O cadastro de clientes no console agora pede a idade, e os clientes iniciais receberam idades (Carlos Eduardo Lima, 67 anos, é o cliente idoso de exemplo).
+- **Nova estratégia `CalculoDescontoIdoso`:** implementa `EstrategiaCalculo` e aplica `PERCENTUAL_DESCONTO` (10%) sobre o subtotal. Ela recebe o `Cliente` no construtor e recusa clientes que não são idosos, então a regra do desconto fica na própria estratégia e não depende só do menu.
+- **Menu de cálculo (`Main`):** nova opção `4. Desconto Idoso`. Se o cliente da venda não for idoso, o sistema avisa e pede outra opção.
+- **O que não mudou:** `EstrategiaCalculo`, `Venda`, `VendaBuilder`, `CalculoPadrao` e `CalculoComTaxaEntrega` não foram alterados. A nova regra entrou só com uma classe nova, que é o ganho do pattern (aberto para extensão, fechado para modificação).
+
+```java
+Cliente carlos = new Cliente(2, "Carlos Eduardo Lima", "555.666.777-88", 67);
+
+EstrategiaCalculo idoso = new CalculoDescontoIdoso(carlos);
+idoso.calcularTotal(50.0);           // 45.0
+idoso.getDescricao();                // "Desconto Idoso (10% para 60 anos ou mais)"
+
+new CalculoDescontoIdoso(new Cliente(1, "Ana Paula Souza", "111.222.333-44", 34));
+// IllegalArgumentException: o desconto é exclusivo para clientes com 60 anos ou mais
+```
+
 ### Contribuições da Equipe Extensora
 
 | Integrante                 | Usuário GitHub        | Contribuição Principal |
 |:---------------------------|:----------------------|:-----------------------|
-| **Gabriel Minatto Guedin** | `@minattinho`         | *(em andamento)* |
+| **Gabriel Minatto Guedin** | `@minattinho`         | Extensão do padrão Strategy: campo `idade` e método `isIdoso()` em `Cliente`, nova estratégia `CalculoDescontoIdoso` (10% para 60 anos ou mais), opção de desconto no menu de cálculo e idade no cadastro de clientes (`Main`). |
 | **Anderson Santos**        | `@andsantosx`         | Criação da classe `Receita` com validações (`model`), adição do campo `exigeReceita` em `Produto` e cadastro inicial da `Amoxicilina 500mg` (`Main`). |
 | **Lorenzo Severo Gotuzzo** | `@Lorenbou`           | Armazenamento e exibição da receita em `Venda`, inclusão de `comReceita` no `VendaBuilder` e validação no `build()` quando um produto exige receita médica. |
 | **Isabela Madeira José**   | `@isabelamadeirajose` | *(em andamento)* |
