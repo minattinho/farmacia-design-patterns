@@ -5,6 +5,7 @@ import br.com.farmacia.model.Cliente;
 import br.com.farmacia.model.Produto;
 import br.com.farmacia.model.Venda;
 import br.com.farmacia.strategy.CalculoComTaxaEntrega;
+import br.com.farmacia.strategy.CalculoDescontoIdoso;
 import br.com.farmacia.strategy.CalculoPadrao;
 import br.com.farmacia.strategy.EstrategiaCalculo;
 
@@ -52,9 +53,9 @@ public class Main {
         produtos.add(new Produto(proximoIdProduto++, "Protetor Solar FPS 50", 65.00));
         produtos.add(new Produto(proximoIdProduto++, "Amoxicilina 500mg", 32.90, true));
 
-        clientes.add(new Cliente(proximoIdCliente++, "Ana Paula Souza", "111.222.333-44"));
-        clientes.add(new Cliente(proximoIdCliente++, "Carlos Eduardo Lima", "555.666.777-88"));
-        clientes.add(new Cliente(proximoIdCliente++, "Mariana Rocha", "999.888.777-66"));
+        clientes.add(new Cliente(proximoIdCliente++, "Ana Paula Souza", "111.222.333-44", 34));
+        clientes.add(new Cliente(proximoIdCliente++, "Carlos Eduardo Lima", "555.666.777-88", 67));
+        clientes.add(new Cliente(proximoIdCliente++, "Mariana Rocha", "999.888.777-66", 28));
     }
 
     private static void exibirMenu() {
@@ -96,8 +97,9 @@ public class Main {
         System.out.println("\n--- Cadastrar Novo Cliente ---");
         String nome = lerTextoObrigatorio(scanner, "Nome do cliente: ");
         String cpf = lerTextoObrigatorio(scanner, "CPF do cliente: ");
+        int idade = lerInteiroNaoNegativo(scanner, "Idade do cliente: ");
 
-        Cliente cliente = new Cliente(proximoIdCliente++, nome, cpf);
+        Cliente cliente = new Cliente(proximoIdCliente++, nome, cpf, idade);
         clientes.add(cliente);
         System.out.println("Cliente cadastrado com sucesso: " + cliente);
     }
@@ -147,7 +149,7 @@ public class Main {
             adicionarMais = resposta.equals("s") || resposta.equals("sim");
         }
 
-        EstrategiaCalculo estrategia = escolherEstrategia(scanner);
+        EstrategiaCalculo estrategia = escolherEstrategia(scanner, cliente);
         builder.comEstrategia(estrategia);
 
         System.out.print("Observação (opcional, pressione Enter para pular): ");
@@ -165,11 +167,13 @@ public class Main {
         System.out.println("----------------------------");
     }
 
-    private static EstrategiaCalculo escolherEstrategia(Scanner scanner) {
+    private static EstrategiaCalculo escolherEstrategia(Scanner scanner, Cliente cliente) {
         System.out.println("\nEscolha a forma de cálculo:");
         System.out.println("1. Cálculo Padrão (Balcão)");
         System.out.printf("2. Entrega (taxa padrão de R$ %.2f)%n", CalculoComTaxaEntrega.TAXA_PADRAO);
         System.out.println("3. Entrega (informar taxa personalizada)");
+        System.out.printf("4. Desconto Idoso (%.0f%% para clientes com %d anos ou mais)%n",
+            CalculoDescontoIdoso.PERCENTUAL_DESCONTO, Cliente.IDADE_MINIMA_IDOSO);
 
         while (true) {
             int opcao = lerInteiro(scanner, "Opção de cálculo: ");
@@ -184,7 +188,14 @@ public class Main {
                     double taxa = lerDoubleNaoNegativo(scanner, "Informe o valor da taxa de entrega (ex.: 15.00): ");
                     return new CalculoComTaxaEntrega(taxa);
                 }
-                default -> System.out.println("Opção inválida. Escolha 1, 2 ou 3.");
+                case 4 -> {
+                    if (cliente.isIdoso()) {
+                        return new CalculoDescontoIdoso(cliente);
+                    }
+                    System.out.printf("O cliente %s tem %d anos. O desconto é exclusivo para %d anos ou mais.%n",
+                        cliente.getNome(), cliente.getIdade(), Cliente.IDADE_MINIMA_IDOSO);
+                }
+                default -> System.out.println("Opção inválida. Escolha 1, 2, 3 ou 4.");
             }
         }
     }
@@ -242,6 +253,16 @@ public class Main {
             } catch (NumberFormatException e) {
                 System.out.println("Valor inválido. Digite um número inteiro.");
             }
+        }
+    }
+
+    private static int lerInteiroNaoNegativo(Scanner scanner, String mensagem) {
+        while (true) {
+            int valor = lerInteiro(scanner, mensagem);
+            if (valor >= 0) {
+                return valor;
+            }
+            System.out.println("O valor não pode ser negativo.");
         }
     }
 
