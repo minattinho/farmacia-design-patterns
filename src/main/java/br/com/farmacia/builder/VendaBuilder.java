@@ -48,7 +48,6 @@ public class VendaBuilder {
         return this;
     }
 
-    
     public boolean precisaDeReceita() {
         for (ItemVenda item : itens) {
             if (item.getProduto().isExigeReceita()) {

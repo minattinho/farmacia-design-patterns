@@ -124,7 +124,6 @@ public class Main {
         }
 
         VendaBuilder builder = new VendaBuilder().comCliente(cliente);
-        
 
         boolean adicionarMais = true;
         while (adicionarMais) {
@@ -156,7 +155,6 @@ public class Main {
             adicionarMais = resposta.equals("s") || resposta.equals("sim");
         }
 
-        
         if (builder.precisaDeReceita()) {
             System.out.println("\nEsta venda tem produto que exige receita médica.");
             Receita receita = lerReceita(scanner);
@@ -206,7 +204,7 @@ public class Main {
             }
         }
     }
-    
+
     private static EstrategiaCalculo escolherEstrategia(Scanner scanner, Cliente cliente) {
         System.out.println("\nEscolha a forma de cálculo:");
         System.out.println("1. Cálculo Padrão (Balcão)");

@@ -260,6 +260,16 @@ Venda venda = new VendaBuilder()
         .build();
 ```
 
+### Como testar a extensão
+
+Execute `mvn compile exec:java` e escolha a opção `5. Registrar venda`. Os clientes e produtos iniciais já permitem fazer os testes abaixo:
+
+1. **Desconto para idoso:** cliente `2` (Carlos Eduardo Lima, 67 anos), produto `1` (Dipirona 500mg), quantidade `2`, cálculo `4`. Resultado esperado: subtotal R$ 17,00 e **total R$ 15,30**.
+2. **Desconto recusado:** cliente `1` (Ana Paula Souza, 34 anos), qualquer produto, cálculo `4`. Resultado esperado: o sistema avisa que o desconto é exclusivo para 60 anos ou mais e pede outra opção.
+3. **Venda com receita:** qualquer cliente, produto `5` (Amoxicilina 500mg). Resultado esperado: o sistema pede nome do médico, CRM e data, e a receita aparece no resumo da venda.
+4. **Receita inválida:** no teste 3, informe CRM `abc`, data `31/02/2026` ou data futura (ex.: `01/01/2099`). Resultado esperado: o sistema mostra o motivo do erro e pede os dados de novo, sem encerrar o programa.
+5. **Cadastro com idade:** opção `4. Cadastrar cliente`, informe uma idade de 60 anos ou mais e depois registre uma venda para esse cliente com o cálculo `4`. Resultado esperado: o desconto de 10% é aplicado.
+
 ### Contribuições da Equipe Extensora
 
 | Integrante                 | Usuário GitHub        | Contribuição Principal |
@@ -267,4 +277,4 @@ Venda venda = new VendaBuilder()
 | **Gabriel Minatto Guedin** | `@minattinho`         | Extensão do padrão Strategy: campo `idade` e método `isIdoso()` em `Cliente`, nova estratégia `CalculoDescontoIdoso` (10% para 60 anos ou mais), opção de desconto no menu de cálculo e idade no cadastro de clientes (`Main`). |
 | **Anderson Santos**        | `@andsantosx`         | Criação da classe `Receita` com validações (`model`), adição do campo `exigeReceita` em `Produto` e cadastro inicial da `Amoxicilina 500mg` (`Main`). |
 | **Lorenzo Severo Gotuzzo** | `@Lorenbou`           | Armazenamento e exibição da receita em `Venda`, inclusão de `comReceita` no `VendaBuilder` e validação no `build()` quando um produto exige receita médica. |
-| **Isabela Madeira José**   | `@isabelamadeirajose` | *(em andamento)* |
+| **Isabela Madeira José**   | `@isabelamadeirajose` | Fluxo da venda com receita no console: leitura e validação da receita no `Main` (pede os dados de novo se forem inválidos), método `precisaDeReceita()` no `VendaBuilder`, tratamento do erro do `build()` para o programa não encerrar, documentação da venda com receita e seção "Como testar a extensão". |
