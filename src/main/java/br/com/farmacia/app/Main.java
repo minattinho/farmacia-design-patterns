@@ -3,11 +3,17 @@ package br.com.farmacia.app;
 import br.com.farmacia.builder.VendaBuilder;
 import br.com.farmacia.model.Cliente;
 import br.com.farmacia.model.Produto;
+import br.com.farmacia.model.Receita;
 import br.com.farmacia.model.Venda;
 import br.com.farmacia.strategy.CalculoComTaxaEntrega;
 import br.com.farmacia.strategy.CalculoDescontoIdoso;
 import br.com.farmacia.strategy.CalculoPadrao;
 import br.com.farmacia.strategy.EstrategiaCalculo;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -167,6 +173,26 @@ public class Main {
         System.out.println("----------------------------");
     }
 
+    private static Receita lerReceita(Scanner scanner) {
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
+
+        while (true) {
+            String medico = lerTextoObrigatorio(scanner, "Nome do médico: ");
+            String crm = lerTextoObrigatorio(scanner, "CRM do médico: ");
+            String textoData = lerTextoObrigatorio(scanner, "Data da receita (dd/MM/yyyy): ");
+
+            try {
+                LocalDate data = LocalDate.parse(textoData, formato);
+                return new Receita(medico, crm, data);
+            } catch (DateTimeParseException e) {
+                System.out.println("Data inválida. Use o formato dd/MM/yyyy. Tente novamente.");
+            } catch (IllegalArgumentException e) {
+                System.out.println("Receita inválida: " + e.getMessage() + " Tente novamente.");
+            }
+        }
+    }
+    
     private static EstrategiaCalculo escolherEstrategia(Scanner scanner, Cliente cliente) {
         System.out.println("\nEscolha a forma de cálculo:");
         System.out.println("1. Cálculo Padrão (Balcão)");
