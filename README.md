@@ -242,6 +242,24 @@ new CalculoDescontoIdoso(new Cliente(1, "Ana Paula Souza", "111.222.333-44", 34)
 // IllegalArgumentException: o desconto é exclusivo para clientes com 60 anos ou mais
 ```
 
+### Venda com Receita (`Builder` — Parte 2)
+
+- **Problema:** medicamentos controlados, como a Amoxicilina, só podem ser vendidos com receita médica. A venda precisa garantir isso antes de ser criada.
+- **Novo passo `comReceita(receita)` no `VendaBuilder`:** adiciona a receita à venda como mais um passo opcional da construção, mantendo a interface fluente.
+- **Validação no `build()`:** se algum item exige receita e nenhuma foi informada, o `build()` lança `IllegalStateException`. Assim, nunca existe uma `Venda` de medicamento controlado sem receita.
+- **Método `precisaDeReceita()` no `VendaBuilder`:** informa se algum item da venda exige receita. A regra fica no Builder, e o `Main` só pergunta, sem repetir a verificação.
+- **`Venda`:** guarda a receita e a mostra no resumo.
+- **Menu (`Main`):** ao registrar uma venda, se `builder.precisaDeReceita()` for verdadeiro, o sistema pede médico, CRM e data (`dd/MM/yyyy`). Se a receita for inválida (CRM sem números, data inexistente ou futura), mostra o motivo e pede de novo. O `build()` fica dentro de um `try/catch`: se a venda for recusada, o sistema mostra a mensagem e volta ao menu, sem encerrar o programa.
+
+```java
+Venda venda = new VendaBuilder()
+        .comCliente(cliente)
+        .adicionarItem(amoxicilina, 1)
+        .comReceita(new Receita("Dr. João", "CRM/SC 12345", LocalDate.of(2026, 11, 15)))
+        .comEstrategia(new CalculoPadrao())
+        .build();
+```
+
 ### Contribuições da Equipe Extensora
 
 | Integrante                 | Usuário GitHub        | Contribuição Principal |
