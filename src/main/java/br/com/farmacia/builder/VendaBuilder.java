@@ -48,6 +48,16 @@ public class VendaBuilder {
         return this;
     }
 
+    
+    public boolean precisaDeReceita() {
+        for (ItemVenda item : itens) {
+            if (item.getProduto().isExigeReceita()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public Venda build() {
         if (cliente == null) {
             throw new IllegalStateException(
