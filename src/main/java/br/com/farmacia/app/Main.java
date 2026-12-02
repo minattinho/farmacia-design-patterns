@@ -172,7 +172,13 @@ public class Main {
             builder.comObservacao(observacao);
         }
 
-        Venda venda = builder.build();
+        Venda venda;
+        try {
+            venda = builder.build();
+        } catch (IllegalStateException e) {
+            System.out.println("\nNão foi possível registrar a venda: " + e.getMessage());
+            return;
+        }
         vendas.add(venda);
 
         System.out.println("\nVenda registrada com sucesso!");
