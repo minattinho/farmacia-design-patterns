@@ -124,6 +124,7 @@ public class Main {
         }
 
         VendaBuilder builder = new VendaBuilder().comCliente(cliente);
+        
 
         boolean adicionarMais = true;
         while (adicionarMais) {
@@ -153,6 +154,13 @@ public class Main {
             System.out.print("Deseja adicionar outro produto? (s/n): ");
             String resposta = scanner.nextLine().trim().toLowerCase();
             adicionarMais = resposta.equals("s") || resposta.equals("sim");
+        }
+
+        
+        if (builder.precisaDeReceita()) {
+            System.out.println("\nEsta venda tem produto que exige receita médica.");
+            Receita receita = lerReceita(scanner);
+            builder.comReceita(receita);
         }
 
         EstrategiaCalculo estrategia = escolherEstrategia(scanner, cliente);
